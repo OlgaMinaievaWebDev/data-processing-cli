@@ -1,5 +1,6 @@
 import { stdin as input, stdout as output } from 'node:process';
 import { createInterface } from 'node:readline';
+import { handleHash } from './commands/hash.js';
 import * as nav from './navigation.js';
 import path from 'node:path';
 
@@ -29,6 +30,8 @@ export default function startRepl(currentDirectory) {
         }
       } else if (command === 'ls') {
         await nav.ls(workingDirectory);
+      } else if (command === 'hash') {
+        await handleHash(workingDirectory, args);
       } else {
         console.log('Invalid input');
       }
