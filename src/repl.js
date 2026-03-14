@@ -1,6 +1,7 @@
 import { stdin as input, stdout as output } from 'node:process';
 import { createInterface } from 'node:readline';
 import { handleHash } from './commands/hash.js';
+import { handleCount } from './commands/count.js';
 import * as nav from './navigation.js';
 import path from 'node:path';
 
@@ -12,7 +13,7 @@ export default function startRepl(currentDirectory) {
   rl.prompt();
 
   rl.on('line', async (line) => {
-    const parts = line.trim().split(' ');
+    const parts = line.trim().split(/\s+/);
     const command = parts[0];
     const args = parts.slice(1);
     try {
@@ -32,6 +33,8 @@ export default function startRepl(currentDirectory) {
         await nav.ls(workingDirectory);
       } else if (command === 'hash') {
         await handleHash(workingDirectory, args);
+      } else if (command === 'count') { 
+        await handleCount(workingDirectory, args)
       } else {
         console.log('Invalid input');
       }
